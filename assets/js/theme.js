@@ -12,7 +12,7 @@
     toggle.setAttribute("aria-pressed", String(isDark));
     toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
     label.textContent = isDark ? "Light mode" : "Dark mode";
-    if (themeColor) themeColor.content = isDark ? "#10171f" : "#173b63";
+    if (themeColor) themeColor.content = isDark ? "#211619" : "#800000";
 
     if (persist) {
       try {
