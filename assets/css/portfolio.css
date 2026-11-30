@@ -1,23 +1,25 @@
 :root {
-  --navy: #173b63;
-  --navy-dark: #102b46;
+  color-scheme: light;
+  --maroon: #800000;
+  --maroon-strong: #590b19;
   --ink: #24282d;
-  --muted: #68717b;
-  --line: #ded9d0;
-  --line-soft: #ebe7df;
+  --muted: #62565a;
+  --line: #d9ccca;
+  --control-border: #92747a;
+  --line-soft: #e7dedb;
   --paper: #fbfaf7;
-  --sidebar: #f5f2ec;
-  --surface: #f7f5f0;
-  --surface-hover: #f0ece4;
-  --soft-blue: #edf3f7;
-  --accent: #a75b36;
-  --gold: #9a6a1d;
+  --sidebar: #f5f0ed;
+  --surface: #f7f2ef;
+  --surface-hover: #f0e7e3;
+  --soft-maroon: #f5e7e9;
+  --accent: #8b2740;
+  --gold: #79500e;
   --green: #2f6f50;
   --red: #9a4747;
   --violet: #6e5682;
   --on-accent: #ffffff;
-  --contact-bg: #17324b;
-  --contact-text: #f8f7f4;
+  --contact-bg: #5c1424;
+  --contact-text: #fff8f8;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --content: 1030px;
@@ -28,25 +30,26 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --navy: #9bc5ea;
-  --navy-dark: #e2edf6;
-  --ink: #e8e5df;
-  --muted: #adb6bf;
-  --line: #3b4650;
-  --line-soft: #2c363f;
-  --paper: #11181e;
-  --sidebar: #172129;
-  --surface: #182229;
-  --surface-hover: #202d36;
-  --soft-blue: #1c2d3a;
-  --accent: #df956e;
+  --maroon: #f3a6b1;
+  --maroon-strong: #fce1e5;
+  --ink: #f0e7e8;
+  --muted: #c9b9bd;
+  --line: #59444a;
+  --control-border: #aa858e;
+  --line-soft: #49363c;
+  --paper: #211619;
+  --sidebar: #291d20;
+  --surface: #2e2024;
+  --surface-hover: #38272c;
+  --soft-maroon: #39252b;
+  --accent: #f0a1b0;
   --gold: #d5aa62;
   --green: #74c395;
-  --red: #e58c8c;
+  --red: #f2a0a0;
   --violet: #c0a3d6;
-  --on-accent: #102438;
-  --contact-bg: #1b344b;
-  --contact-text: #f5f7f8;
+  --on-accent: #30131b;
+  --contact-bg: #4b202c;
+  --contact-text: #fff8f8;
 }
 
 * {
@@ -69,20 +72,20 @@ body {
 }
 
 a {
-  color: var(--navy);
+  color: var(--maroon);
   text-underline-offset: 0.19em;
   text-decoration-thickness: 1px;
 }
 
 a:hover {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   text-decoration-thickness: 1.5px;
 }
 
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--navy) 32%, transparent);
+  outline: 3px solid var(--maroon);
   outline-offset: 3px;
 }
 
@@ -92,10 +95,14 @@ summary:focus-visible {
   left: 0.75rem;
   z-index: 100;
   padding: 0.55rem 0.8rem;
-  color: white;
-  background: #0d2a49;
+  color: var(--on-accent);
+  background: var(--maroon);
   border-radius: var(--radius-sm);
   transform: translateY(-160%);
+}
+
+.skip-link:hover {
+  color: var(--on-accent);
 }
 
 .skip-link:focus {
@@ -124,12 +131,12 @@ summary:focus-visible {
   gap: 0.72rem;
   align-items: center;
   margin-bottom: 2.35rem;
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   text-decoration: none;
 }
 
 .site-mark:hover {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   text-decoration: none;
 }
 
@@ -140,7 +147,7 @@ summary:focus-visible {
   flex: 0 0 42px;
   place-items: center;
   color: var(--on-accent);
-  background: var(--navy);
+  background: var(--maroon);
   border-radius: 13px 13px 13px 4px;
   font-family: var(--serif);
   font-weight: 700;
@@ -185,7 +192,7 @@ summary:focus-visible {
 
 .nav-link:hover,
 .nav-link.is-active {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   background: color-mix(in srgb, var(--paper) 66%, transparent);
 }
 
@@ -206,14 +213,15 @@ summary:focus-visible {
   padding: 0.45rem 0.7rem;
   color: var(--muted);
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
+  min-height: 44px;
   border-radius: 999px;
   cursor: pointer;
   font: 650 0.76rem/1.2 var(--sans);
 }
 
 .theme-toggle:hover {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   background: color-mix(in srgb, var(--paper) 55%, transparent);
 }
 
@@ -236,7 +244,7 @@ summary:focus-visible {
 }
 
 .sidebar-links a:hover {
-  color: var(--navy);
+  color: var(--maroon);
 }
 
 .main-column {
@@ -314,7 +322,7 @@ p {
 h1,
 h2,
 h3 {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   font-family: var(--serif);
 }
 
@@ -380,10 +388,10 @@ h3 {
   aspect-ratio: 5 / 6;
   object-fit: cover;
   object-position: center top;
-  background: var(--soft-blue);
+  background: var(--soft-maroon);
   border: 1px solid var(--line);
   border-radius: 18px 18px 18px 5px;
-  box-shadow: 0 14px 32px rgba(25, 38, 50, 0.09);
+  box-shadow: 0 14px 32px rgba(89, 11, 25, 0.09);
 }
 
 html[data-theme="dark"] .portrait {
@@ -411,13 +419,13 @@ html[data-theme="dark"] .portrait {
 
 .button {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   padding: 0.5rem 0.95rem;
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   background: transparent;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   font-size: 0.88rem;
   font-weight: 650;
@@ -426,23 +434,23 @@ html[data-theme="dark"] .portrait {
 }
 
 .button:hover {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   background: var(--surface);
-  border-color: color-mix(in srgb, var(--navy) 55%, var(--line));
+  border-color: var(--maroon);
   text-decoration: none;
   transform: translateY(-1px);
 }
 
 .button--primary {
   color: var(--on-accent);
-  background: var(--navy);
-  border-color: var(--navy);
+  background: var(--maroon);
+  border-color: var(--maroon);
 }
 
 .button--primary:hover {
   color: var(--on-accent);
-  background: var(--navy-dark);
-  border-color: var(--navy-dark);
+  background: var(--maroon-strong);
+  border-color: var(--maroon-strong);
 }
 
 .section-heading {
@@ -540,7 +548,7 @@ html[data-theme="dark"] .portrait {
 
 .directory-card strong {
   margin: 1.8rem 0 0.3rem;
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   font-family: var(--serif);
   font-size: 1.2rem;
   line-height: 1.35;
@@ -705,7 +713,7 @@ html[data-theme="dark"] .portrait {
 .publication--featured {
   margin: 0 0 0.8rem;
   padding: 1.45rem 1.5rem;
-  background: var(--soft-blue);
+  background: var(--soft-maroon);
   border-radius: var(--radius-md);
 }
 
@@ -764,7 +772,7 @@ html[data-theme="dark"] .portrait {
   flex-direction: column;
   justify-content: space-between;
   padding: 1.1rem 1.2rem;
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   background: var(--surface);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -773,7 +781,7 @@ html[data-theme="dark"] .portrait {
 }
 
 .presentation:hover {
-  color: var(--navy-dark);
+  color: var(--maroon-strong);
   background: var(--surface-hover);
   border-color: var(--line);
   text-decoration: none;
@@ -801,7 +809,7 @@ html[data-theme="dark"] .portrait {
 
 .archive summary {
   cursor: pointer;
-  color: var(--navy);
+  color: var(--maroon);
   font-weight: 650;
 }
 
@@ -825,6 +833,10 @@ html[data-theme="dark"] .portrait {
 .contact a,
 .contact-links {
   color: var(--contact-text);
+}
+
+.contact a:focus-visible {
+  outline-color: var(--contact-text);
 }
 
 .contact h2 {
@@ -867,7 +879,7 @@ html[data-theme="dark"] .portrait {
     align-items: center;
     padding: 0.75rem 1.1rem;
     overflow-x: auto;
-    background: color-mix(in srgb, var(--sidebar) 94%, transparent);
+    background: var(--sidebar);
     border-right: 0;
     border-bottom: 1px solid var(--line-soft);
     backdrop-filter: blur(12px);
@@ -1062,6 +1074,31 @@ html[data-theme="dark"] .portrait {
 }
 
 @media print {
+  html[data-theme="dark"] {
+    color-scheme: light;
+    --maroon: #800000;
+    --maroon-strong: #590b19;
+    --ink: #24282d;
+    --muted: #62565a;
+    --line: #d9ccca;
+    --control-border: #92747a;
+    --line-soft: #e7dedb;
+    --paper: #fbfaf7;
+    --sidebar: #f5f0ed;
+    --surface: #f7f2ef;
+    --surface-hover: #f0e7e3;
+    --soft-maroon: #f5e7e9;
+    --accent: #8b2740;
+    --gold: #79500e;
+    --green: #2f6f50;
+    --red: #9a4747;
+    --violet: #6e5682;
+    --on-accent: #ffffff;
+    --contact-bg: #5c1424;
+    --contact-text: #fff8f8;
+    --sidebar-width: 214px;
+  }
+
   .sidebar,
   .hero-actions,
   .site-footer {
